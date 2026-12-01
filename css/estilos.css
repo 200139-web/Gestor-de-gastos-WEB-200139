@@ -1,0 +1,613 @@
+/* ==========================================================
+   css/estilos.css  -  Estilos de todo el proyecto
+
+   Orden del archivo:
+    1. Variables (colores)      8. Tablas
+    2. Base                     9. Alertas y etiquetas
+    3. Barra de navegación     10. Barras de categoría
+    4. Distribución (layout)   11. Calendario
+    5. Tarjetas                12. Página de inicio
+    6. Botones                 13. Pie de página
+    7. Formularios             14. Pantallas pequeñas
+   ========================================================== */
+
+
+/* ---------- 1. VARIABLES ----------
+   Aquí se definen los colores una sola vez. Si quieres cambiar
+   el tema, solo modificas estas líneas. */
+:root {
+    --fondo: #f3f5fb;
+    --tarjeta: #ffffff;
+    --texto: #1f2937;
+    --texto-suave: #6b7280;
+    --borde: #e5e7eb;
+    --primario: #4f46e5;
+    --primario-oscuro: #4338ca;
+    --ingreso: #16a34a;
+    --gasto: #dc2626;
+    --aviso: #f59e0b;
+    --radio: 14px;
+    --sombra: 0 4px 14px rgba(31, 41, 55, 0.08);
+}
+
+
+/* ---------- 2. BASE ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: var(--primario);
+    text-decoration: none;
+}
+
+h1 { font-size: 1.7rem; margin-bottom: 4px; }
+h2 { font-size: 1.1rem; margin-bottom: 14px; }
+ul { padding-left: 18px; }
+
+.verde { color: var(--ingreso); }
+.rojo { color: var(--gasto); }
+.centrado { text-align: center; }
+.derecha { text-align: right; }
+.pequeno { color: var(--texto-suave); font-size: 0.88rem; }
+.espacio-arriba { margin-top: 16px; }
+.espacio-abajo { margin-bottom: 22px; }
+
+
+/* ---------- 3. BARRA DE NAVEGACIÓN ---------- */
+.barra {
+    background: var(--primario);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    height: 62px;
+    box-shadow: var(--sombra);
+}
+
+.logo {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.barra nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.barra nav a {
+    color: rgba(255, 255, 255, 0.85);
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.barra nav a:hover,
+.barra nav a.activo {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+
+/* ---------- 4. DISTRIBUCIÓN (LAYOUT) ---------- */
+.contenedor {
+    width: 100%;
+    max-width: 1150px;
+    margin: 28px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.titulo-pagina {
+    margin: 10px 0 20px;
+}
+
+.titulo-pagina p {
+    color: var(--texto-suave);
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+    margin-bottom: 26px;
+}
+
+.grid-form { grid-template-columns: 340px 1fr; }
+.grid-calendario { grid-template-columns: 2fr 1fr; }
+
+
+/* ---------- 5. TARJETAS ---------- */
+.tarjeta {
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    padding: 22px;
+    box-shadow: var(--sombra);
+}
+
+.tarjeta-dato .etiqueta {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.tarjeta-dato .valor {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.tarjeta-ingreso { border-left: 6px solid var(--ingreso); }
+.tarjeta-gasto   { border-left: 6px solid var(--gasto); }
+.tarjeta-balance { border-left: 6px solid var(--primario); }
+
+.grafica-caja {
+    position: relative;
+    height: 230px;
+}
+
+
+/* ---------- 6. BOTONES ---------- */
+.btn {
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.15s;
+}
+
+.btn-primario { background: var(--primario); color: #fff; }
+.btn-primario:hover { background: var(--primario-oscuro); }
+
+.btn-secundario { background: #fff; color: var(--primario); border: 1.5px solid var(--primario); }
+.btn-secundario:hover { background: #eef2ff; }
+
+.btn-editar { background: #fef3c7; color: #92400e; }
+.btn-editar:hover { background: #fde68a; }
+
+.btn-eliminar { background: #fee2e2; color: #991b1b; }
+.btn-eliminar:hover { background: #fecaca; }
+
+.btn-pagar { background: #dcfce7; color: #166534; }
+.btn-pagar:hover { background: #bbf7d0; }
+
+.btn-chico { padding: 6px 12px; font-size: 0.85rem; }
+.btn-grande { padding: 13px 26px; font-size: 1.05rem; }
+.btn-ancho { width: 100%; margin-top: 18px; }
+
+.acciones {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+
+/* ---------- 7. FORMULARIOS ---------- */
+.formulario label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 12px 0 5px;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--borde);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+    outline: none;
+    border-color: var(--primario);
+}
+
+.formulario textarea {
+    resize: vertical;
+    min-height: 72px;
+}
+
+.formulario > .btn { margin-top: 18px; }
+
+.fila-botones {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.form-auth {
+    max-width: 420px;
+    margin: 30px auto;
+}
+
+/* El buscador: 3 campos y 2 botones en una sola fila */
+.form-buscar {
+    display: grid;
+    grid-template-columns: 2fr 1.3fr 1.3fr auto auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.form-buscar label { margin-top: 0; }
+
+
+/* ---------- 8. TABLAS ---------- */
+.tabla-caja { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+}
+
+th {
+    text-align: left;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--texto-suave);
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--borde);
+}
+
+th.derecha { text-align: right; }
+
+td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--borde);
+    vertical-align: middle;
+}
+
+tr:last-child td { border-bottom: none; }
+
+.monto-ingreso { color: var(--ingreso); font-weight: 600; }
+.monto-gasto   { color: var(--gasto);   font-weight: 600; }
+
+.vacio {
+    text-align: center;
+    color: var(--texto-suave);
+    padding: 22px 0;
+}
+
+
+/* ---------- 9. ALERTAS Y ETIQUETAS ---------- */
+.alerta {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-weight: 500;
+}
+
+.alerta-exito { background: #dcfce7; color: #166534; }
+.alerta-error { background: #fee2e2; color: #991b1b; }
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #eef2ff;
+    color: var(--primario-oscuro);
+}
+
+.badge-ingreso { background: #dcfce7; color: #166534; }
+.badge-gasto   { background: #fee2e2; color: #991b1b; }
+
+
+/* ---------- 10. BARRAS DE CATEGORÍA (reportes) ---------- */
+.fila-categoria {
+    display: grid;
+    grid-template-columns: 160px 1fr 170px;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 0;
+}
+
+progress {
+    width: 100%;
+    height: 12px;
+    border: none;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--borde);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+progress::-webkit-progress-bar   { background: var(--borde); border-radius: 999px; }
+progress::-webkit-progress-value { background: var(--primario); border-radius: 999px; }
+progress::-moz-progress-bar      { background: var(--primario); border-radius: 999px; }
+
+
+/* ---------- 11. CALENDARIO ---------- */
+.cal-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.cal-nav h2 { margin: 0; }
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.cal-semana {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--texto-suave);
+    padding-bottom: 4px;
+}
+
+.dia {
+    background: #f9fafb;
+    border: 1.5px solid var(--borde);
+    border-radius: 10px;
+    min-height: 66px;
+    padding: 6px 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--texto);
+    transition: background 0.12s;
+}
+
+.dia:hover { border-color: var(--primario); background: #eef2ff; }
+.dia.hoy { border-color: var(--primario); font-weight: 700; }
+.dia.seleccionado { background: var(--primario); border-color: var(--primario); color: #fff; }
+
+.puntos { display: flex; gap: 4px; }
+
+.punto {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.punto-ingreso    { background: var(--ingreso); }
+.punto-gasto      { background: var(--gasto); }
+.punto-recurrente { background: var(--aviso); }
+
+.leyenda {
+    display: flex;
+    gap: 18px;
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+}
+
+.leyenda .punto { margin-right: 6px; }
+
+/* Lista de movimientos del día seleccionado */
+.lista-movs { list-style: none; padding: 0; }
+
+.mov {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: #f9fafb;
+    border-left: 5px solid var(--borde);
+}
+
+.mov small { display: block; color: var(--texto-suave); }
+.mov-ingreso    { border-left-color: var(--ingreso); }
+.mov-gasto      { border-left-color: var(--gasto); }
+.mov-recurrente { border-left-color: var(--aviso); }
+.mov-monto      { font-weight: 700; white-space: nowrap; }
+
+
+/* ---------- 12. PÁGINA DE INICIO ---------- */
+.hero {
+    text-align: center;
+    padding: 46px 20px 34px;
+}
+
+.hero h1 { font-size: 2.3rem; margin-bottom: 12px; }
+
+.hero p {
+    color: var(--texto-suave);
+    font-size: 1.1rem;
+    max-width: 560px;
+    margin: 0 auto 26px;
+}
+
+.hero-botones {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.icono { font-size: 2.2rem; margin-bottom: 8px; }
+
+
+/* ---------- 13. PIE DE PÁGINA ---------- */
+.pie {
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    padding: 20px;
+}
+
+
+/* ---------- 14. PANTALLAS PEQUEÑAS ----------
+   El proyecto está pensado para computadora, pero así no se
+   rompe si se abre en una ventana más angosta. */
+@media (max-width: 900px) {
+    .grid-3,
+    .grid-2,
+    .grid-form,
+    .grid-calendario,
+    .form-buscar,
+    .fila-categoria {
+        grid-template-columns: 1fr;
+    }
+
+    .barra { height: auto; flex-direction: column; padding: 10px; gap: 6px; }
+    .barra nav { flex-wrap: wrap; justify-content: center; }
+}
+
+
+/* ---------- 15. AGREGADOS DE ESTA VERSIÓN ---------- */
+
+/* Lista de datos del "Resumen rápido" del dashboard */
+.lista-resumen { list-style: none; padding: 0; }
+
+.lista-resumen li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--borde);
+    font-size: 0.93rem;
+}
+
+.lista-resumen li:last-child { border-bottom: none; }
+.lista-resumen span { color: var(--texto-suave); }
+
+/* Etiqueta amarilla (pago que vence hoy) */
+.badge-aviso { background: #fef3c7; color: #92400e; }
+
+/* Recurrentes: botones apilados y formulario de "Marcar pagado" */
+.acciones-columna { flex-direction: column; align-items: flex-start; }
+
+.form-pagar { display: flex; gap: 6px; align-items: center; }
+
+.form-pagar select {
+    padding: 5px 8px;
+    border: 1.5px solid var(--borde);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    background: #fff;
+}
+
+/* Campo bloqueado (el correo en Mi Perfil) */
+.formulario input:disabled {
+    background: #f3f4f6;
+    color: var(--texto-suave);
+    cursor: not-allowed;
+}
+
+/* ---------- 16. AGREGADOS DE LA VERSIÓN 2 (tarjetas, alertas, frecuencias) ---------- */
+
+/* Alertas de color (la roja ya existe: alerta-error) */
+.alerta-aviso { background: #fef3c7; color: #92400e; }
+
+/* Casilla "Recordatorio activo" */
+.formulario .casilla {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    margin-top: 16px;
+}
+.formulario .casilla input { width: auto; }
+
+.formulario .campo-color { height: 42px; padding: 3px; cursor: pointer; }
+
+/* Tarjetas bancarias */
+.lista-tarjetas { display: grid; gap: 14px; }
+
+.tarjeta-banco {
+    border-radius: 14px;
+    padding: 16px 18px;
+    color: #fff;
+    box-shadow: var(--sombra);
+}
+.tb-fila { display: flex; justify-content: space-between; gap: 10px; font-size: 0.9rem; }
+.tb-tipo { background: rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 0 10px; font-size: 0.78rem; }
+.tb-numero { font-size: 1.15rem; letter-spacing: 0.12em; margin: 14px 0; }
+.tb-proximas { font-size: 0.8rem; opacity: 0.9; margin-top: 8px; }
+.tb-acciones { margin-top: 12px; }
+
+/* Calendario: tarjetas */
+.punto-tarjeta { background: #7c3aed; }
+.mov-tarjeta { border-left-color: #7c3aed; }
+.mov-pendiente { font-size: 0.72rem; font-weight: 700; color: #92400e; background: #fef3c7; border-radius: 999px; padding: 0 8px; margin-left: 6px; }
+
+
+/* ==========================================================
+   15. GAMIFICACIÓN (árbol, logros y metas)
+   ========================================================== */
+.arbol-seccion { margin-bottom: 22px; }
+.arbol-grid { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 22px; align-items: start; }
+.arbol-imagen { text-align: center; background: #f0fdf4; border-radius: var(--radio); padding: 12px 8px; }
+.arbol-nombre { font-weight: 700; margin-top: 4px; }
+.arbol-mensaje { font-weight: 600; margin-bottom: 12px; color: var(--primario-oscuro); }
+.arbol-datos h3 { font-size: 1rem; margin-bottom: 6px; }
+.arbol-motivos { margin-top: 14px; font-size: 0.9rem; color: var(--texto-suave); }
+.arbol-motivos ul { margin: 8px 0 0 20px; }
+
+.barra-etiqueta { display: flex; justify-content: space-between; font-size: 0.9rem; margin: 8px 0 4px; }
+.barra-fondo { background: #e5e7eb; border-radius: 999px; height: 12px; overflow: hidden; margin-bottom: 6px; }
+.barra-relleno { height: 100%; border-radius: 999px; transition: width 0.4s; }
+.salud-feliz { background: #16a34a; }
+.salud-sano { background: #4ade80; }
+.salud-preocupado { background: #facc15; }
+.salud-enfermo { background: #f97316; }
+.salud-marchito { background: #dc2626; }
+
+.grid-logros { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-top: 8px; }
+.logro { display: flex; gap: 14px; align-items: flex-start; background: var(--tarjeta); border-radius: var(--radio); box-shadow: var(--sombra); padding: 16px; }
+.logro-icono { font-size: 2rem; line-height: 1; }
+.logro-texto { flex: 1; }
+.logro-texto p { font-size: 0.88rem; color: var(--texto-suave); margin: 2px 0 8px; }
+.logro-puntos { font-weight: 700; color: var(--primario); white-space: nowrap; }
+.logro-si { border-left: 6px solid var(--ingreso); }
+.logro-no { opacity: 0.75; border-left: 6px solid var(--borde); }
+
+.lista-metas { display: grid; gap: 14px; }
+.meta { border: 1.5px solid var(--borde); border-radius: var(--radio); padding: 14px 16px; }
+.meta-lista { background: #f0fdf4; border-color: #bbf7d0; }
+
+@media (max-width: 860px) {
+    .arbol-grid { grid-template-columns: 1fr; }
+}
