@@ -1,7 +1,5 @@
 # Gestor de Gastos Online
 
-Proyecto escolar hecho solo con **PHP, MySQL, HTML, CSS y JavaScript** (sin frameworks). La página web y la app Android comparten **la misma base de datos MySQL** (administrada con phpMyAdmin).
-
 ## Cómo instalarlo (XAMPP)
 
 1. Copia la carpeta `gestor-gastos` dentro de `htdocs` (XAMPP) o `www` (WAMP).
@@ -56,15 +54,6 @@ El detalle completo (JSON de cada endpoint, errores y notas para Android) está 
 | `css/estilos.css` | Todos los estilos. Los colores están como variables al inicio. |
 | `js/script.js` | Gráfica (Chart.js), calendario interactivo, confirmación al eliminar y validación de contraseñas. |
 
-## Ideas clave para explicar
-
-- **Sesiones PHP.** Al iniciar sesión, PHP guarda el id del usuario en `$_SESSION`. Cada página llama a `requerir_login()`; si no hay sesión, manda al login. En la API la sesión viaja por un **token** (el id de la sesión) en vez de una cookie, para que la app no tenga que manejar cookies.
-- **Un solo backend.** Web y API llaman a las mismas funciones de `funciones.php` y a la misma base MySQL: lo que se guarda en la app aparece en la web y al revés.
-- **Cada página PHP hace tres cosas en orden:** (1) revisa la sesión, (2) procesa el formulario si llegó un POST, (3) muestra el HTML.
-- **CRUD.** Un campo oculto `accion` (agregar, editar, eliminar) le dice a PHP qué hacer. Editar abre la misma página con `?editar=ID` y llena el formulario.
-- **PHP y JavaScript se hablan con `data-`.** PHP pone los datos en atributos HTML (`data-ingresos`, `data-eventos`) y JavaScript los lee.
-- **Recurrentes.** Son recordatorios con su próxima fecha. No cuentan en el balance hasta pulsar **Marcar pagado**; entonces se crea un gasto de hoy y la fecha avanza 7 días, 15 días o 1 mes.
-
 ## Seguridad básica incluida
 
 - Contraseñas con `password_hash` / `password_verify` (nunca se guardan en texto).
@@ -77,7 +66,7 @@ El detalle completo (JSON de cada endpoint, errores y notas para Android) está 
 - La API nunca muestra errores técnicos al cliente.
 - El correo del perfil no se puede modificar (ni desde la web ni desde la API).
 
-## Limitaciones (conviene mencionarlas)
+## Limitaciones
 
 - No hay recuperación de contraseña ni verificación del correo.
 - No hay límite de intentos de login (se podría agregar para frenar la fuerza bruta).
@@ -87,7 +76,7 @@ El detalle completo (JSON de cada endpoint, errores y notas para Android) está 
 - Las fotos de comprobantes se guardan en `uploads/comprobantes/`; el `.htaccess` de `uploads/` bloquea el acceso directo en Apache (el servidor interno `php -S` lo ignora). Solo se sirven por `ver_imagen.php` con sesión.
 
 
-## Módulo de gamificación (v3) — "Pesoberto"
+## Módulo de gamificación — "Pesoberto"
 
 1. En phpMyAdmin importa **una vez** `database/actualizar_v3_gamificacion.sql` (agrega 4 tablas; no toca las anteriores).
 2. Web: el árbol aparece en el Dashboard; nuevas páginas `logros.php` y `metas.php` (menú superior).
